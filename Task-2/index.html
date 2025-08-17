@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Booking Interface</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Seat Booking Interface</h1>
+        
+        <div class="setup-section">
+            <div class="input-group">
+                <label for="matrixInput">Matrix Configuration</label>
+                <input type="text" id="matrixInput" placeholder="e.g., 5*8" value="5*8">
+                <small>Format: rows*columns (e.g., 5*8 for 5 rows, 8 columns)</small>
+            </div>
+            
+            <div class="input-group">
+                <label for="blockedSeats">Blocked Seats</label>
+                <input type="number" id="blockedSeats" min="0" value="5">
+                <small>Random seats that will be blocked from booking</small>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="generateSeats()">Generate Seats</button>
+                <button class="btn-secondary" onclick="resetBooking()">Reset All</button>
+            </div>
+        </div>
+
+        <div id="messageArea"></div>
+
+        <div id="seatArea" class="hidden">
+            <div class="seat-layout">
+                <div class="screen">Screen</div>
+                <div id="seatGrid" class="seat-grid"></div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-booked"></div>
+                        <span>Booked</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-blocked"></div>
+                        <span>Blocked</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-label">Total Seats</div>
+                    <div class="stat-number" id="totalSeats">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Available</div>
+                    <div class="stat-number" id="availableSeats">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Booked Seats</div>
+                    <div class="stat-number" id="bookedSeats">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Blocked</div>
+                    <div class="stat-number" id="blockedSeatsCount">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
